@@ -1,0 +1,54 @@
+# Movie Dubbing Tool - Dependencies
+# Run: pip install -r requirements.txt
+# Environment: Kaggle/Colab with T4 GPU, Python 3.10+
+
+# ============================================================
+# Audio Processing
+# ============================================================
+demucs>=4.0.0              # Meta's audio source separation
+torchaudio>=2.0.0          # Audio I/O for PyTorch
+soundfile>=0.12.0          # Read/write audio files
+pyrubberband>=0.3.0        # High-quality time-stretching (wraps Rubber Band Library)
+librosa>=0.10.0            # Audio analysis utilities
+
+# ============================================================
+# Speech Recognition & Alignment
+# ============================================================
+whisperx>=3.1.0            # WhisperX: Whisper + forced alignment
+faster-whisper>=1.0.0      # CTranslate2 backend for Whisper (used by WhisperX)
+
+# ============================================================
+# Speaker Diarization
+# ============================================================
+pyannote.audio>=3.1.0      # Speaker diarization (requires HF_TOKEN)
+
+# ============================================================
+# Translation (LLM APIs)
+# ============================================================
+google-generativeai>=0.8.0 # Gemini API SDK
+groq>=0.9.0                # Groq API SDK (fallback)
+
+# ============================================================
+# Text-to-Speech
+# ============================================================
+chatterbox-tts>=0.1.0      # Chatterbox TTS by Resemble AI (MIT license)
+kokoro>=0.9.0              # Kokoro TTS (Apache 2.0, lightweight fallback)
+
+# ============================================================
+# Core ML
+# ============================================================
+torch>=2.0.0               # PyTorch
+numpy<2.0.0                # Numerical computing (pinned to 1.x for torch/demucs compatibility)
+transformers>=4.40.0       # HuggingFace Transformers
+
+# ============================================================
+# UI
+# ============================================================
+gradio>=4.0.0              # Web UI framework
+
+# ============================================================
+# Utilities
+# ============================================================
+tqdm>=4.65.0               # Progress bars
+pydub>=0.25.0              # Audio segment manipulation (used by orchestrator)
+gdown>=5.0.0               # Google Drive file downloads
